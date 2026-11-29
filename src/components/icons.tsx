@@ -43,3 +43,13 @@ export function BarsIcon(props: SVGProps<SVGSVGElement>) {
     </Icon>
   );
 }
+
+export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" />
+    </Icon>
+  );
+}

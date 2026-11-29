@@ -24,7 +24,12 @@ const stats: Stat[] = [
     numeric: true,
     href: site.links.journey,
   },
-  { ...site.stats.systems, Icon: Layers, numeric: true },
+  {
+    ...site.stats.systems,
+    Icon: Layers,
+    numeric: true,
+    href: site.links.systems,
+  },
   { ...site.stats.expertise, Icon: Box },
   { ...site.stats.impact, Icon: BarsIcon },
 ];
@@ -241,7 +246,11 @@ function StatCard({ stat, index }: { stat: Stat; index: number }) {
         <Link
           href={href}
           onClick={open}
-          onPointerEnter={() => void import("@/components/journey3d/Stage")}
+          onPointerEnter={
+            href === site.links.journey
+              ? () => void import("@/components/journey3d/Stage")
+              : undefined
+          }
           className="block h-full rounded-[40px]"
         >
           {card}

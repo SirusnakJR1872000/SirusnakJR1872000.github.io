@@ -18,10 +18,12 @@ export const site = {
   links: {
     github: "https://github.com/SirusnakJR1872000",
     linkedin: "https://www.linkedin.com/in/gaurav-patil-yog/",
+    instagram: "https://www.instagram.com/gauravopatil_18/",
     email: "gmsd187@gmail.com",
     resume: "/resume.pdf",
     resumePage: "/resume/",
     journey: "/journey/",
+    systems: "/systems/",
   },
 
   stats: {
@@ -34,6 +36,32 @@ export const site = {
     },
   },
 
+  /*
+   * "Beyond the Code": the photo with the spinning Instagram card.
+   */
+  social: {
+    eyebrow: "Beyond the Code",
+    heading: { lead: "Let's connect beyond", emphasis: "the screen." },
+    summary:
+      "Travel, music, F1 weekends and the little adventures in between. Follow along on Instagram, or find my work on LinkedIn and GitHub.",
+    handle: "@gauravopatil_18",
+    cta: "Follow on Instagram",
+    image: "/images/social.webp",
+    // The same photo with the card painted out, shown while the card spins.
+    plate: "/images/social-plate.webp",
+    // The floating profile card. Update the numbers as your account grows.
+    card: {
+      name: "Gaurav Patil",
+      avatar: "/images/social-avatar.webp",
+      stats: [
+        { value: "13", label: "posts" },
+        { value: "466", label: "followers" },
+        { value: "627", label: "following" },
+      ],
+      places: ["Pune", "Thane"],
+    },
+    alt: "Gaurav in a cream suit holding out his Instagram profile card",
+  },
   projectsIntro: {
     eyebrow: "Projects",
     heading: { lead: "Selected works in", emphasis: "AI & ML" },
@@ -301,6 +329,111 @@ export const site = {
       },
     ],
   },
+  /*
+   * The /systems/ page, opened from the "Production Systems" stat.
+   * Lifecycle `icon`: flask, layers, cloud, chart.
+   * Domain `icon`: vision, analytics, target, clinical, rag, mlops.
+   * Timeline entries pair up, in order, with `journey.milestones`.
+   */
+  systems: {
+    eyebrow: "Production Systems",
+    heading: {
+      lines: ["From Ideas to", "Production-Ready"],
+      emphasis: "AI Systems",
+    },
+    summary:
+      "I engineer end-to-end AI systems — from research and prototyping to scalable, reliable production solutions that solve real business problems and create measurable impact.",
+    highlights: [
+      { value: "10+", label: "AI Systems Engineered", icon: "code" },
+      {
+        value: "3",
+        label: "Domains",
+        note: "Retail · Clinical · CV",
+        icon: "zap",
+      },
+      {
+        value: "Production Ready",
+        label: "Scalable · Reliable",
+        icon: "rocket",
+      },
+    ],
+    lab: "AI Systems Lab",
+    lifecycleLabel: "The System Lifecycle",
+    lifecycle: [
+      {
+        title: ["Research", "& Experiment"],
+        detail: "Prototype models and validate ideas on real data.",
+        tools: "YOLOv5 · Mask R-CNN · notebooks",
+        icon: "flask",
+      },
+      {
+        title: ["Build", "& Develop"],
+        detail: "Leakage-safe features, robust pipelines and guardrails.",
+        tools: "PySpark · XGBoost · LangChain",
+        icon: "layers",
+      },
+      {
+        title: ["Deploy", "& Scale"],
+        detail: "Automated releases and distributed inference on the cloud.",
+        tools: "AWS SageMaker · Lambda · CI/CD",
+        icon: "cloud",
+      },
+      {
+        title: ["Operate &", "Create Impact"],
+        detail: "Monitor, measure and turn predictions into decisions.",
+        tools: "Uplift · Retention · Efficiency",
+        icon: "chart",
+      },
+    ],
+    domains: [
+      { label: ["Computer", "Vision"], icon: "vision" },
+      { label: ["Predictive", "Analytics"], icon: "analytics" },
+      { label: ["Recommendation", "& Personalization"], icon: "target" },
+      { label: ["Clinical AI", "& Summarization"], icon: "clinical" },
+      { label: ["RAG &", "GenAI"], icon: "rag" },
+      { label: ["MLOps &", "Distributed AI"], icon: "mlops" },
+    ],
+    journeyLabel: ["A Journey of Building", "Intelligent Systems"],
+    timeline: [
+      { year: "2022", title: "Research & CV", note: "Foundations" },
+      { year: "2023", title: "Applied AI", note: "Predictive Systems" },
+      {
+        year: "2024",
+        title: "Production & Scale",
+        note: "End-to-End Platforms",
+      },
+      {
+        year: "2025 – Present",
+        title: "GenAI & Distributed AI",
+        note: "Enterprise Systems",
+      },
+    ],
+    impactLabel: "Impact in Numbers",
+    impact: [
+      {
+        value: 80,
+        trend: "down",
+        label: "Less manual verification",
+        note: "Multi-agent audit",
+      },
+      {
+        value: 35,
+        trend: "up",
+        label: "Higher retrieval precision",
+        note: "Contextual RAG",
+      },
+      {
+        value: 30,
+        trend: "up",
+        label: "Improved targeting",
+        note: "Customer intelligence",
+      },
+    ],
+    stackLabel: "Tech Stack",
+    // Logo tiles: python, pyspark, xgboost, langchain, faiss, aws.
+    stack: ["python", "pyspark", "xgboost", "langchain", "faiss", "aws"],
+  },
+
   experienceIntro: {
     eyebrow: "Experience",
     heading: {
