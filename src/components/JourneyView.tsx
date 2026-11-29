@@ -744,76 +744,6 @@ const Story = memo(function Story({ start }: { start: boolean }) {
   );
 });
 
-/** The four years, then the full system. Each step jumps the scroll there. */
-function Stepper({
-  step,
-  onPick,
-}: {
-  step: number;
-  onPick: (step: number) => void;
-}) {
-  const years = journey.milestones;
-  return (
-    <div className="mt-[2.2cqw] flex items-center gap-[2cqw]">
-      <ol className="relative flex gap-[2.3cqw]">
-        <span
-          className="absolute top-[0.55cqw] right-[0.55cqw] left-[0.55cqw] h-[2px] -translate-y-1/2 bg-[#cfc7b0]"
-          aria-hidden
-        />
-        <span
-          className="absolute top-[0.55cqw] left-[0.55cqw] h-[2px] origin-left -translate-y-1/2 bg-accent transition-transform duration-700 ease-apple"
-          style={{
-            right: "0.55cqw",
-            transform: `scaleX(${Math.min(step, 3) / 3})`,
-          }}
-          aria-hidden
-        />
-        {years.map((m, i) => (
-          <li key={m.year} className="relative">
-            <button
-              type="button"
-              onClick={() => onPick(i)}
-              aria-label={`${m.year}: ${m.title}`}
-              aria-current={i === step ? "step" : undefined}
-              className="group flex flex-col items-center gap-[0.45cqw]"
-            >
-              <span
-                className={`grid size-[1.1cqw] place-items-center rounded-full border-2 transition-[background-color,border-color,box-shadow] duration-500 ease-apple ${
-                  i === step
-                    ? "border-accent bg-accent shadow-[0_0_0_0.3cqw_rgb(74_94_35/0.22)]"
-                    : i < step || step >= 4
-                      ? "border-accent bg-[#f7f1e3]"
-                      : "border-[#bdb6a0] bg-[#f7f1e3] group-hover:border-accent"
-                }`}
-              />
-              <span
-                className={`text-[0.78cqw] font-medium transition-colors duration-500 ${
-                  i <= step ? "text-ink" : "text-ink-muted"
-                }`}
-              >
-                {`0${i + 1}`}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <button
-        type="button"
-        onClick={() => onPick(4)}
-        aria-current={step >= 4 ? "step" : undefined}
-        className={`-mt-[1.3cqw] inline-flex items-center gap-[0.5cqw] rounded-full border px-[1cqw] py-[0.45cqw] text-[0.82cqw] font-medium transition-[background-color,color,border-color] duration-500 ease-apple ${
-          step >= 4
-            ? "border-accent bg-accent text-[#fbf8ec]"
-            : "border-accent/35 bg-[#fffdf5]/70 text-ink hover:border-accent"
-        }`}
-      >
-        <Layers className="size-[1cqw]" strokeWidth={1.6} aria-hidden />
-        Full System
-      </button>
-    </div>
-  );
-}
-
 function BackLink({ className }: { className: string }) {
   return (
     <Link
@@ -855,15 +785,6 @@ export function JourneyView() {
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     setStage(readProgress(p));
   });
-
-  // The stepper jumps the scroll to the middle of a year, or to the end.
-  const goTo = (step: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const range = track.offsetHeight - window.innerHeight;
-    const p = step >= 4 ? 0.96 : ((step + 0.5) / 4) * CAREER_END;
-    window.scrollTo({ top: track.offsetTop + range * p });
-  };
 
   const desktop = useDesktop();
   const stage = booted ? scrollStage : -1;
@@ -1022,7 +943,6 @@ export function JourneyView() {
               <BackLink className="absolute top-[2.6%] left-[3.2%] text-[0.95cqw]" />
               <div className="absolute top-[7.6%] left-[3.38%]">
                 <Story start={ready} />
-                <Stepper step={Math.max(0, stage)} onPick={goTo} />
               </div>
             </div>
           </div>

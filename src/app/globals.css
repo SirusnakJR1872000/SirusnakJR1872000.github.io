@@ -15,6 +15,36 @@
 @theme {
   --breakpoint-wide: 87.5rem;
   --animate-glow: glow-pulse 4.5s ease-in-out infinite;
+  --animate-card-spin: card-spin 1.6s cubic-bezier(0.45, 0, 0.25, 1);
+  --animate-card-float: card-float 5s ease-in-out infinite;
+
+  /* One unbroken 360° turn, with a lift that peaks halfway round. */
+  @keyframes card-spin {
+    0% {
+      transform: rotateY(0deg);
+      translate: 0 0;
+      scale: 1;
+    }
+    50% {
+      translate: 0 -26px;
+      scale: 1.03;
+    }
+    100% {
+      transform: rotateY(360deg);
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes card-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
   --animate-caret: caret-blink 0.9s steps(2, jump-none) infinite;
   --animate-float-soft: float-soft 5s ease-in-out infinite;
   --animate-fly: fly 13s linear infinite;
@@ -281,6 +311,41 @@
   }
 
   --animate-sheen: sheen 7s ease-in-out infinite;
+  --animate-lab-sweep: lab-sweep 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  --animate-orbit: orbit 14s linear infinite;
+  --animate-cube-scan: cube-scan 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+
+
+
+  @keyframes cube-scan {
+    from {
+      top: -16%;
+    }
+    to {
+      top: 100%;
+    }
+  }
+
+  @keyframes lab-sweep {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(850px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      stroke-dashoffset: -1000;
+    }
+  }
   --animate-flag: flag-wave 2.4s ease-in-out infinite;
 
   @keyframes sheen {

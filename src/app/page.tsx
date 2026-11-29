@@ -7,6 +7,7 @@ import { HeroIntro } from "@/components/HeroIntro";
 import { HeroStats } from "@/components/HeroStats";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { Reveal } from "@/components/Reveal";
+import { SocialSection } from "@/components/SocialSection";
 import { WaveCanvas } from "@/components/WaveCanvas";
 import { site } from "@/content/site";
 
@@ -51,6 +52,8 @@ export default function Home() {
         <ExperienceSection />
 
         <ProjectsSection />
+
+        <SocialSection className={`${container} mt-24`} />
 
         <section id="writing" className={`${container} mt-20`}>
           <Reveal>
